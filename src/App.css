@@ -1,0 +1,377 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { overflow-x: hidden; }
+
+body {
+  background: #0b1120;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+#root { max-width: 480px; margin: 0 auto; width: 100%; }
+
+.page { padding: 1.25rem 1rem 5rem; }
+
+.page-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.25rem;
+}
+
+/* Loading */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 0;
+}
+.spinner {
+  width: 32px; height: 32px;
+  border: 3px solid #1e293b;
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 0;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* Tabs */
+.tab-row {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: #131e30;
+  border: 1px solid #253347;
+  border-radius: 0.5rem;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.tab-btn.active {
+  background: #1a3560;
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+.tab-count {
+  font-size: 0.68rem;
+  background: #1e293b;
+  color: #64748b;
+  padding: 0.1rem 0.4rem;
+  border-radius: 99px;
+  font-weight: 700;
+}
+.tab-count.active {
+  background: #1e40af;
+  color: #bfdbfe;
+}
+
+/* IPO Card */
+.ipo-card {
+  background: #111827;
+  border: 1px solid #253347;
+  border-radius: 0.875rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+.ipo-card.active   { border-left: 4px solid #f87171; }
+.ipo-card.upcoming { border-left: 4px solid #fbbf24; }
+.ipo-card.done     { border-left: 4px solid #374151; opacity: 0.7; }
+
+.status-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 99px;
+}
+.status-badge.active   { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
+.status-badge.upcoming { background: #78350f; color: #fcd34d; border: 1px solid #f59e0b; }
+.status-badge.done     { background: #1f2937; color: #9ca3af; border: 1px solid #374151; }
+
+.d-day {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #93c5fd;
+  background: #1e3a8a;
+  border: 1px solid #3b82f6;
+  padding: 0.18rem 0.55rem;
+  border-radius: 99px;
+}
+
+.ipo-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  margin-top: 0.25rem;
+}
+
+.competition-badge {
+  text-align: right;
+  background: #1c1f2e;
+  border: 1px solid #2d3a50;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  flex-shrink: 0;
+}
+
+/* Info grid */
+.ipo-info-grid {
+  display: flex;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+.ipo-info-item {
+  background: #0d1525;
+  border: 1px solid #253347;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+.ipo-info-label {
+  font-size: 0.62rem;
+  color: #64748b;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+.ipo-info-val {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+/* Expand button */
+.expand-btn {
+  width: 100%;
+  margin-top: 0.75rem;
+  background: #131e30;
+  border: 1px solid #253347;
+  border-radius: 0.5rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.expand-btn:hover { border-color: #60a5fa; color: #93c5fd; background: #1a2f4a; }
+
+/* Detail panel */
+.detail-panel {
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid #253347;
+}
+.detail-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+.detail-schedule {
+  background: #0d1525;
+  border: 1px solid #253347;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.schedule-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  border-bottom: 1px solid #1a2640;
+}
+.schedule-row:last-child { border-bottom: none; }
+.schedule-row span:first-child { color: #94a3b8; }
+.schedule-row span:last-child  { color: #e2e8f0; font-weight: 700; }
+.schedule-row.highlight { background: #0f2040; }
+.schedule-row.highlight span:first-child { color: #60a5fa; }
+.schedule-row.highlight span:last-child  { color: #93c5fd; font-weight: 800; }
+
+/* Underwriter list */
+.underwriter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.underwriter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0d1525;
+  border: 1px solid #253347;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* ── Bottom Nav ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  background: #0d1525;
+  border-top: 1px solid #253347;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 100;
+}
+.bottom-nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  background: none;
+  border: none;
+  color: #4b5563;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.7rem 0.5rem;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.bottom-nav-btn span:first-child { font-size: 1.2rem; }
+.bottom-nav-btn.active { color: #60a5fa; }
+
+/* ── Calendar ── */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.875rem;
+}
+.cal-nav-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+.cal-nav-btn {
+  background: #131e30;
+  border: 1px solid #253347;
+  border-radius: 0.5rem;
+  color: #94a3b8;
+  font-size: 1.2rem;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cal-nav-btn:hover { background: #1a2f4a; color: #e2e8f0; border-color: #60a5fa; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 1rem;
+}
+.cal-dow {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.4rem 0;
+}
+.cal-cell {
+  background: #111827;
+  border: 1px solid #1f2d40;
+  border-radius: 0.375rem;
+  min-height: 58px;
+  padding: 0.3rem;
+  cursor: pointer;
+  transition: border-color 0.1s;
+  overflow: hidden;
+}
+.cal-cell.empty    { background: transparent; border-color: transparent; cursor: default; }
+.cal-cell:hover:not(.empty) { border-color: #3b82f6; }
+.cal-cell.today    { border-color: #3b82f6 !important; background: #172554; }
+.cal-cell.selected { border-color: #60a5fa !important; background: #1e3a6e; }
+.cal-cell.has-ipo  { background: #131e30; }
+
+.cal-day-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  line-height: 1;
+  color: #cbd5e1;
+}
+.cal-cell.today .cal-day-num {
+  background: #3b82f6;
+  color: #fff;
+  border-radius: 99px;
+  width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.cal-ipo-dot {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  padding: 0.12rem 0.28rem;
+  border-radius: 3px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-ipo-more {
+  font-size: 0.55rem;
+  color: #64748b;
+  padding-left: 0.25rem;
+  font-weight: 600;
+}
+
+/* 선택 날짜 패널 */
+.cal-selected-panel {
+  background: #111827;
+  border: 1px solid #253347;
+  border-radius: 0.875rem;
+  padding: 1rem;
+}
+.cal-selected-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #94a3b8;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cal-selected-count {
+  background: #1e3a8a;
+  color: #93c5fd;
+  border: 1px solid #3b82f6;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 99px;
+  font-weight: 700;
+}
+.cal-ipo-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #1f2d40;
+}
+.cal-ipo-item:last-child { border-bottom: none; padding-bottom: 0; }
